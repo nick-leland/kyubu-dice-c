@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra 
-LIBS = $(shell pkg-config --cflags --libs raylib)
+LIBS = $(shell pkg-config --cflags --libs raylib) -lm
 
 SRC = $(wildcard src/*.c)
 TARGET = build/kyubu
