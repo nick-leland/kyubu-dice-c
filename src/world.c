@@ -44,7 +44,8 @@ void ThickLine(
   int endPosX, 
   int endPosY, 
   Color color, 
-  int additionalLines
+  int additionalLines,
+  double strength
 ) {
   // We split this into 3 parts, negative line, base line, positive line
   double coordinates[4] = {
@@ -63,7 +64,7 @@ void ThickLine(
   for (int i = 0; i > -additionalLines; i--) {
     // int tempCoords[4];
     // memcpy(tempCoords, negativeCoords, sizeof(negativeCoords));
-    Offset2DCoordinateArray(negativeCoords, 4, 1, 0);
+    Offset2DCoordinateArray(negativeCoords, 4, strength, 0);
     DrawLine(
       negativeCoords[0],
       negativeCoords[1],
@@ -85,7 +86,7 @@ void ThickLine(
   for (int i = 0; i < additionalLines; i++) {
     // int tempCoords[4];
     // memcpy(tempCoords, positiveCoords, sizeof(positiveCoords));
-    Offset2DCoordinateArray(positiveCoords, 4, 1, 1);
+    Offset2DCoordinateArray(positiveCoords, 4, strength, 1);
     DrawLine(
       positiveCoords[0],
       positiveCoords[1],
@@ -98,10 +99,23 @@ void ThickLine(
 
 void Grid(
   int x_count,
-  int y_count
+  int y_count,
+  int resolutionX,
+  int resolutionY,
+  Color color,
+  int thickness
 ) {
-  // pass
-  printf("Pass");
+  int buffer = 50;
+  // Determine the placement based on image resolution
 
+  // Draw Lines In Edge
+  ThickLine(0, 0, resolutionX, resolutionY, color, thickness, 1.0);
+
+  // Draw Outer Edge
+  float gridStrength = 0.2;
+  ThickLine(resolutionX / 2, buffer, resolutionX - buffer, resolutionY / 2, BLACK, 5, gridStrength);
+  ThickLine(resolutionX - buffer, resolutionY / 2, resolutionX / 2, resolutionY - buffer, BLACK, 5, gridStrength);
+  ThickLine(resolutionX / 2, resolutionY - buffer, buffer, resolutionY / 2, BLACK, 5, gridStrength);
+  ThickLine(buffer, resolutionY / 2, resolutionX / 2, buffer,BLACK, 5, gridStrength);
 };
 

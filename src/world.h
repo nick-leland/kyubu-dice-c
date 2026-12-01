@@ -15,11 +15,16 @@ void ThickLine(
   int endPosX, 
   int endPosY, 
   Color color, 
-  int additionalLines
+  int additionalLines,
+  double strength
 );
 void Grid(
   int x_count,
-  int y_count
+  int y_count,
+  int resolutionX,
+  int resolutionY,
+  Color color,
+  int thickness
 );
 
 #endif
