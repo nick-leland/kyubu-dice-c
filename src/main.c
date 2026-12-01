@@ -24,6 +24,7 @@ int main(void) {
     // DrawLine(0, 0, 400, 400, LIGHTGRAY);
     // DrawLine(400, 400, 1, 1, LIGHTGRAY);
     // ThickLine(100, 100, 700, 700, LIGHTGRAY, 50);
+    // Grid(5, 5, screenWidth, screenHeight, LIGHTGRAY, 5);
     Grid(5, 5, screenWidth, screenHeight, LIGHTGRAY, 5);
     EndDrawing();
   }

@@ -62,39 +62,22 @@ void ThickLine(
 
   // Negative Lines
   for (int i = 0; i > -additionalLines; i--) {
-    // int tempCoords[4];
-    // memcpy(tempCoords, negativeCoords, sizeof(negativeCoords));
     Offset2DCoordinateArray(negativeCoords, 4, strength, 0);
-    DrawLine(
-      negativeCoords[0],
-      negativeCoords[1],
-      negativeCoords[2],
-      negativeCoords[3],
-      color
-    );
   }
-  // Base Line
-      DrawLine(
-      coordinates[0],
-      coordinates[1],
-      coordinates[2],
-      coordinates[3],
-      color
-    );
 
   // Positive Lines
   for (int i = 0; i < additionalLines; i++) {
-    // int tempCoords[4];
-    // memcpy(tempCoords, positiveCoords, sizeof(positiveCoords));
     Offset2DCoordinateArray(positiveCoords, 4, strength, 1);
-    DrawLine(
-      positiveCoords[0],
-      positiveCoords[1],
-      positiveCoords[2],
-      positiveCoords[3],
-      color
-    );
   }
+
+  Vector2 corner1 = {positiveCoords[0], positiveCoords[1]};
+  Vector2 corner2 = {positiveCoords[2], positiveCoords[3]};
+  Vector2 corner3 = {negativeCoords[0], negativeCoords[1]};
+  Vector2 corner4 = {negativeCoords[2], negativeCoords[3]};
+
+  // Two Triangles from the 6 coordinates
+  DrawTriangle(corner2, corner3, corner1, color);
+  DrawTriangle(corner2, corner4, corner3, color);
 };
 
 void Grid(
@@ -112,7 +95,7 @@ void Grid(
   ThickLine(0, 0, resolutionX, resolutionY, color, thickness, 1.0);
 
   // Draw Outer Edge
-  float gridStrength = 0.2;
+  float gridStrength = 0.5;
   ThickLine(resolutionX / 2, buffer, resolutionX - buffer, resolutionY / 2, BLACK, 5, gridStrength);
   ThickLine(resolutionX - buffer, resolutionY / 2, resolutionX / 2, resolutionY - buffer, BLACK, 5, gridStrength);
   ThickLine(resolutionX / 2, resolutionY - buffer, buffer, resolutionY / 2, BLACK, 5, gridStrength);
